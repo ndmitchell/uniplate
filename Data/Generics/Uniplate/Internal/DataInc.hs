@@ -2,6 +2,7 @@ import Data.Generics.Uniplate.Internal.Data
 import Data.Data
 
 instance Data a => Uniplate a where
+    {-# INLINE uniplate #-}
     uniplate = uniplateData $ fromOracle answer
         where answer = hitTest (undefined :: a) (undefined :: a)
 
@@ -12,6 +13,7 @@ instance Data a => Uniplate a where
         where answer = hitTest (undefined :: a) (undefined :: a)
 
 instance (Data a, Data b, Uniplate b) => Biplate a b where
+    {-# INLINE biplate #-}
     biplate = biplateData $ fromOracle answer
         where answer = hitTest (undefined :: a) (undefined :: b)
 
