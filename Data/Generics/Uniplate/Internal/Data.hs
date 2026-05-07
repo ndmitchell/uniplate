@@ -239,6 +239,7 @@ newtype C x a = C {fromC :: CC x a}
 type CC x a = (Str x, Str x -> a)
 
 
+{-# INLINE biplateData #-}
 biplateData :: (Data on, Data with) => (forall a . Typeable a => a -> Answer with) -> on -> CC with on
 biplateData oracle x = case oracle x of
     Hit y -> (One y, \(One x) -> unsafeCoerce x)
@@ -246,6 +247,7 @@ biplateData oracle x = case oracle x of
     Miss -> (Zero, \_ -> x)
 
 
+{-# INLINE uniplateData #-}
 uniplateData :: forall on with . (Data on, Data with) => (forall a . Typeable a => a -> Answer with) -> on -> CC with on
 uniplateData oracle item = fromC $ gfoldl combine create item
     where

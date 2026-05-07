@@ -196,6 +196,7 @@ universeBi x = builder f
 
 -- | Return the children of a type. If @to == from@ then it returns the
 -- original element (in contrast to 'children')
+{-# INLINE childrenBi #-}
 childrenBi :: Biplate from to => from -> [to]
 childrenBi x = builder f
     where
